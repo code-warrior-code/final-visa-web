@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel | Safar Visa Consultancy</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <section id="loginView" class="login-wrap">
+    <form id="loginForm" class="form login-box" novalidate>
+      <div class="logo" style="margin-bottom:1rem"><span class="logo-mark">S</span><span class="logo-text">Safar <small>Admin Panel</small></span></div>
+      <div class="field">
+        <label for="adminUser">Username</label>
+        <input type="text" id="adminUser" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="adminPass">Password</label>
+        <input type="password" id="adminPass" autocomplete="current-password">
+        <small class="error" id="loginError" style="display:block"></small>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Login</button>
+      <p class="muted-note"><a href="index.html">← Back to website</a></p>
+    </form>
+  </section>
+
+  <div id="dashView" hidden>
+    <header class="header">
+      <div class="container header-inner">
+        <span class="logo"><span class="logo-mark">S</span><span class="logo-text">Safar <small>Admin Panel</small></span></span>
+        <div class="admin-actions">
+          <span class="live-dot" id="liveDot" title="Live connection">● Live</span>
+          <a href="index.html" class="btn btn-outline btn-sm">View Website</a>
+          <button class="btn btn-primary btn-sm" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <div class="stats">
+        <div class="stat"><strong id="statCustomers">0</strong><span>Customers</span></div>
+        <div class="stat"><strong id="statInq">0</strong><span>New Inquiries</span></div>
+        <div class="stat"><strong id="statPending">0</strong><span>Pending Appointments</span></div>
+        <div class="stat"><strong id="statToday">0</strong><span>Appointments Today</span></div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="appointments" role="tab">Appointments</button>
+        <button class="tab" data-tab="inquiries" role="tab">Inquiries</button>
+        <button class="tab" data-tab="events" role="tab">Live Events</button>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="searchBox" placeholder="Search name, phone, email, message...">
+        <select id="visaFilter">
+          <option value="">All visa types</option>
+          <option>Tourist Visa</option>
+          <option>Student Visa</option>
+          <option>Business Visa</option>
+          <option>Family Visa</option>
+        </select>
+        <select id="statusFilter"></select>
+        <button class="btn btn-outline btn-sm" id="exportBtn">Export CSV</button>
+      </div>
+
+      <div class="table-wrap" id="tabAppointments">
+        <table class="inq-table">
+          <thead><tr><th>When</th><th>Customer</th><th>Visa</th><th>Notes</th><th>Source</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="apptBody"></tbody>
+        </table>
+        <p class="empty" id="apptEmpty" hidden>No appointments found.</p>
+      </div>
+
+      <div class="table-wrap" id="tabInquiries" hidden>
+        <table class="inq-table">
+          <thead><tr><th>Date</th><th>Name</th><th>Contact</th><th>Visa</th><th>Message</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="inqBody"></tbody>
+        </table>
+        <p class="empty" id="inqEmpty" hidden>No inquiries found.</p>
+      </div>
+
+      <div class="table-wrap" id="tabEvents" hidden>
+        <ul class="event-feed" id="eventFeed"></ul>
+        <p class="empty" id="eventEmpty" hidden>No events yet.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
