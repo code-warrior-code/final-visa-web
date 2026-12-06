@@ -3,6 +3,7 @@ services:
     name: safar-visa
     runtime: node
     plan: free
+    rootDir: proj-nobot
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/config
